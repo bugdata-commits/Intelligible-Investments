@@ -60,7 +60,7 @@ export default function Home() {
       <div className="announcement"><span className="announcement-mark" aria-hidden="true" /> A little bit of everything, all in one place <span className="announcement-location">Bulawayo, Zimbabwe</span></div>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Intelligible Investments home" onClick={closeMenu}>
-          <img src="/brand/intelligible-investments-logo.png" alt="Intelligible Investments" width="112" height="76" />
+          <img src={`${import.meta.env.BASE_URL}brand/intelligible-investments-logo.png`} alt="Intelligible Investments" width="112" height="76" />
           <span className="brand-name">INTELLIGIBLE <small>INVESTMENTS</small></span>
         </a>
         <button className="mobile-menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen((open) => !open)}>
