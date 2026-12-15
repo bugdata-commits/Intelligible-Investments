@@ -20,6 +20,8 @@ import {
   X,
 } from "lucide-react";
 
+import ProductCatalog from "@/components/ProductCatalog";
+
 type Department = {
   name: string;
   detail: string;
@@ -110,16 +112,20 @@ export default function Home() {
           <div className="department-grid" aria-live="polite">
             {filteredDepartments.map((department, index) => {
               const Icon = department.icon;
-              return <article className={`department-card card-${index % 4}`} key={department.name}>
+              const catalogId = department.name === "Stationery" ? "stationery-catalog" : department.name === "Groceries" ? "groceries-catalog" : undefined;
+              return <article className={`department-card card-${index % 4}${catalogId ? " department-card--has-catalog" : ""}`} key={department.name}>
                 <span className="department-icon"><Icon size={23} strokeWidth={1.65} aria-hidden="true" /></span>
                 <span className="department-number">{String(index + 1).padStart(2, "0")}</span>
                 <span className="department-copy"><strong>{department.name}</strong><small>{department.detail}</small></span>
+                {catalogId && <a className="department-view-link" href={`#${catalogId}`}>View 10 sample items <ArrowRight size={13} aria-hidden="true" /></a>}
               </article>;
             })}
             {filteredDepartments.length === 0 && <div className="empty-search"><CircleHelp size={22} /><p>No departments match “{query}”. Try beauty, solar or groceries.</p><button type="button" onClick={() => setQuery("")}>Clear search</button></div>}
           </div>
-          <p className="catalogue-note"><Package size={16} aria-hidden="true" /> Product selection and availability may vary. Ask us about what you’re looking for.</p>
+          <p className="catalogue-note"><Package size={16} aria-hidden="true" /> The sample listings below are illustrative. Real products, photos, prices and availability are still to be confirmed.</p>
         </section>
+
+        <ProductCatalog />
 
         <section className="story-section" id="about" aria-labelledby="story-title">
           <div className="story-rule" aria-hidden="true"><span /></div>
