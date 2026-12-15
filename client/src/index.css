@@ -187,7 +187,7 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
   .site-header { width: min(100% - 36px, var(--content)); min-height: 80px; }.brand { min-width: auto; }.brand img { width: 60px; height: 50px; }
   .primary-navigation { gap: 15px; }.primary-navigation > a { font-size: 12px; }.primary-navigation .header-cta { padding-inline: 12px; }
   .hero { min-height: 490px; }.hero-copy { width: calc(100% - 32px); margin-left: 25px; }.hero h1 { font-size: clamp(52px, 8vw, 70px); }.hero-art { min-height: 490px; }
-  .section-wrap { width: calc(100% - 40px); }.department-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.department-card { min-height: 160px; }
+  .section-wrap { width: calc(100% - 40px); }.department-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }.department-card { min-height: 160px; }
   .story-section { grid-template-columns: 20px minmax(0, 1fr) 180px; gap: 26px; padding-inline: 25px; }.story-seal { width: 165px; height: 165px; }.story-seal > span { font-size: 65px; }
   .visit-card { grid-template-columns: 48px minmax(0, 1fr); }.button-dark { grid-column: 2; justify-self: start; }.visit-decoration { right: 7%; }
 }
@@ -205,5 +205,5 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
   .visit-section { padding-block: 58px; }.visit-card { min-height: 0; grid-template-columns: 43px minmax(0, 1fr); gap: 14px; padding: 28px 18px; }.visit-icon { width: 42px; height: 42px; }.visit-card h2 { font-size: 34px; }.visit-card p:not(.eyebrow) { font-size: 12px; }.button-dark { grid-column: 1 / -1; }.visit-decoration { right: -10px; bottom: -30px; font-size: 130px; }
   .site-footer { grid-template-columns: 1fr auto; padding: 28px 20px; }.site-footer p { grid-column: 1 / -1; }.site-footer > a:nth-of-type(2) { grid-column: 2; grid-row: 1; }.site-footer > small { line-height: 1.55; }
 }
-@media (max-width: 360px) { .department-grid { grid-template-columns: 1fr; }.department-card { min-height: 145px; }.brand-name { font-size: 10px; }.hero-actions { gap: 10px; }.hero-actions .button { padding-inline: 12px; } }
+@media (max-width: 360px) { .department-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.department-card { min-height: 145px; }.department-card--has-catalog { min-height: 190px; }.brand-name { font-size: 10px; }.hero-actions { gap: 10px; }.hero-actions .button { padding-inline: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }

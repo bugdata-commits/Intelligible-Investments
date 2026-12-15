@@ -27,20 +27,21 @@ type Department = {
   detail: string;
   icon: typeof ShoppingBasket;
   key: string;
+  catalogId: string;
 };
 
 const departments: Department[] = [
-  { name: "Groceries", detail: "Everyday pantry and household essentials", icon: ShoppingBasket, key: "groceries essentials pantry" },
-  { name: "Affordable cosmetics", detail: "Everyday beauty and cosmetics", icon: Flower2, key: "affordable cosmetics beauty" },
-  { name: "Premium cosmetics", detail: "A separate range of premium beauty", icon: Sparkles, key: "premium cosmetics beauty" },
-  { name: "Gadgets", detail: "Gadgets and useful technology", icon: Cable, key: "gadgets tech accessories" },
-  { name: "Affordable gadgets", detail: "Accessible tech and everyday devices", icon: Cable, key: "affordable gadgets budget devices" },
-  { name: "Home appliances", detail: "Standard appliances for the home", icon: Fan, key: "home appliances household" },
-  { name: "Televisions", detail: "Televisions for your home", icon: Tv, key: "televisions television tv screens" },
-  { name: "Freezers", detail: "Freezers and home cooling", icon: Snowflake, key: "freezers freezer cooling" },
-  { name: "Solar: DC & AC", detail: "Solar products for DC and AC needs", icon: BatteryCharging, key: "solar dc ac power" },
-  { name: "Clippers & grooming", detail: "Clippers, scissors and grooming tools", icon: Scissors, key: "clippers scissors grooming tools" },
-  { name: "Stationery", detail: "Supplies for school, work and everyday use", icon: BookOpen, key: "stationery school office" },
+  { name: "Groceries", detail: "Everyday pantry and household essentials", icon: ShoppingBasket, key: "groceries essentials pantry", catalogId: "groceries-catalog" },
+  { name: "Affordable cosmetics", detail: "Everyday beauty and cosmetics", icon: Flower2, key: "affordable cosmetics beauty", catalogId: "affordable-cosmetics-catalog" },
+  { name: "Premium cosmetics", detail: "A separate range of premium beauty", icon: Sparkles, key: "premium cosmetics beauty", catalogId: "premium-cosmetics-catalog" },
+  { name: "Gadgets", detail: "Gadgets and useful technology", icon: Cable, key: "gadgets tech accessories", catalogId: "gadgets-catalog" },
+  { name: "Affordable gadgets", detail: "Accessible tech and everyday devices", icon: Cable, key: "affordable gadgets budget devices", catalogId: "affordable-gadgets-catalog" },
+  { name: "Home appliances", detail: "Standard appliances for the home", icon: Fan, key: "home appliances household", catalogId: "home-appliances-catalog" },
+  { name: "Televisions", detail: "Televisions for your home", icon: Tv, key: "televisions television tv screens", catalogId: "televisions-catalog" },
+  { name: "Freezers", detail: "Freezers and home cooling", icon: Snowflake, key: "freezers freezer cooling", catalogId: "freezers-catalog" },
+  { name: "Solar: DC & AC", detail: "Solar products for DC and AC needs", icon: BatteryCharging, key: "solar dc ac power", catalogId: "solar-dc-ac-catalog" },
+  { name: "Clippers & grooming", detail: "Clippers, scissors and grooming tools", icon: Scissors, key: "clippers scissors grooming tools", catalogId: "clippers-grooming-catalog" },
+  { name: "Stationery", detail: "Supplies for school, work and everyday use", icon: BookOpen, key: "stationery school office", catalogId: "stationery-catalog" },
 ];
 
 const quickLinks = ["Groceries", "Affordable cosmetics", "Premium cosmetics", "Gadgets", "Televisions", "Freezers", "Solar: DC & AC", "Stationery"];
@@ -112,8 +113,8 @@ export default function Home() {
           <div className="department-grid" aria-live="polite">
             {filteredDepartments.map((department, index) => {
               const Icon = department.icon;
-              const catalogId = department.name === "Stationery" ? "stationery-catalog" : department.name === "Groceries" ? "groceries-catalog" : undefined;
-              return <article className={`department-card card-${index % 4}${catalogId ? " department-card--has-catalog" : ""}`} key={department.name}>
+              const catalogId = department.catalogId;
+              return <article className={`department-card card-${index % 4} department-card--has-catalog`} key={department.name}>
                 <span className="department-icon"><Icon size={23} strokeWidth={1.65} aria-hidden="true" /></span>
                 <span className="department-number">{String(index + 1).padStart(2, "0")}</span>
                 <span className="department-copy"><strong>{department.name}</strong><small>{department.detail}</small></span>
