@@ -11,9 +11,7 @@ import {
   Menu,
   Package,
   Search,
-  Scissors,
   ShoppingBasket,
-  Snowflake,
   Sparkles,
   Tv,
   X,
@@ -32,17 +30,14 @@ type Department = {
 const departments: Department[] = [
   { name: "Groceries", detail: "Everyday pantry and household essentials", icon: ShoppingBasket, key: "groceries essentials pantry", catalogId: "groceries-catalog" },
   { name: "Premium cosmetics", detail: "A separate range of premium beauty", icon: Sparkles, key: "premium cosmetics beauty", catalogId: "premium-cosmetics-catalog" },
-  { name: "Gadgets", detail: "Gadgets and useful technology", icon: Cable, key: "gadgets tech accessories", catalogId: "gadgets-catalog" },
-  { name: "Affordable gadgets", detail: "Accessible tech and everyday devices", icon: Cable, key: "affordable gadgets budget devices", catalogId: "affordable-gadgets-catalog" },
-  { name: "Home appliances", detail: "Standard appliances for the home", icon: Fan, key: "home appliances household", catalogId: "home-appliances-catalog" },
-  { name: "Televisions", detail: "Televisions for your home", icon: Tv, key: "televisions television tv screens", catalogId: "televisions-catalog" },
-  { name: "Freezers", detail: "Freezers and home cooling", icon: Snowflake, key: "freezers freezer cooling", catalogId: "freezers-catalog" },
+  { name: "Gadgets", detail: "Useful technology, accessories and grooming", icon: Cable, key: "gadgets tech accessories clippers grooming", catalogId: "gadgets-catalog" },
+  { name: "Home appliances", detail: "Appliances, televisions and freezers", icon: Fan, key: "home appliances household televisions tv freezers cooling", catalogId: "home-appliances-catalog" },
   { name: "Solar: DC & AC", detail: "Solar products for DC and AC needs", icon: BatteryCharging, key: "solar dc ac power", catalogId: "solar-dc-ac-catalog" },
-  { name: "Clippers & grooming", detail: "Clippers, scissors and grooming tools", icon: Scissors, key: "clippers scissors grooming tools", catalogId: "clippers-grooming-catalog" },
   { name: "Stationery", detail: "Supplies for school, work and everyday use", icon: BookOpen, key: "stationery school office", catalogId: "stationery-catalog" },
 ];
 
-const quickLinks = ["Groceries", "Premium cosmetics", "Gadgets", "Televisions", "Freezers", "Solar: DC & AC", "Stationery"];
+const quickLinks = departments.map((department) => department.name);
+const orbitPositions = [[50, 7], [80, 25], [80, 75], [50, 93], [20, 75], [20, 25]] as const;
 
 export default function Home() {
   const [query, setQuery] = useState("");
@@ -91,10 +86,14 @@ export default function Home() {
             <div className="hero-art-glow" />
             <div className="gold-orbit orbit-one" />
             <div className="gold-orbit orbit-two" />
-            <div className="hero-emblem"><span className="emblem-i">I</span><span className="emblem-bars"><i /><i /><i /></span></div>
+            <div className="hero-emblem"><span className="emblem-i">I</span><span className="emblem-bars" aria-hidden="true"><i /><i /><i /></span></div>
+            <nav className="department-orbit" aria-label="Explore our six departments">
+              {departments.map((department, index) => {
+                const [left, top] = orbitPositions[index];
+                return <a className="orbit-department" key={department.name} href={`#${department.catalogId}`} style={{ left: `${left}%`, top: `${top}%` }}><span>{department.name}</span></a>;
+              })}
+            </nav>
             <div className="hero-art-caption"><span>INTELLIGIBLE</span><span>INVESTMENTS</span></div>
-            <div className="floating-tag tag-one"><ShoppingBasket size={15} /> Everyday finds</div>
-            <div className="floating-tag tag-two"><BatteryCharging size={15} /> Home & power</div>
           </div>
         </section>
 
@@ -116,7 +115,7 @@ export default function Home() {
                 <span className="department-icon"><Icon size={23} strokeWidth={1.65} aria-hidden="true" /></span>
                 <span className="department-number">{String(index + 1).padStart(2, "0")}</span>
                 <span className="department-copy"><strong>{department.name}</strong><small>{department.detail}</small></span>
-                {catalogId && <a className="department-view-link" href={`#${catalogId}`}>View 10 sample items <ArrowRight size={13} aria-hidden="true" /></a>}
+                {catalogId && <a className="department-view-link" href={`#${catalogId}`}>View sample items <ArrowRight size={13} aria-hidden="true" /></a>}
               </article>;
             })}
             {filteredDepartments.length === 0 && <div className="empty-search"><CircleHelp size={22} /><p>No departments match “{query}”. Try beauty, solar or groceries.</p><button type="button" onClick={() => setQuery("")}>Clear search</button></div>}

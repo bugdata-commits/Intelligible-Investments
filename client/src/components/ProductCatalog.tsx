@@ -109,56 +109,45 @@ const catalogs: ProductDepartment[] = [
   {
     id: "gadgets-catalog",
     name: "Gadgets",
-    intro: "Useful technology and accessories to browse.",
-    products: sampleItems(
-      ["Wireless earbuds", "Power bank", "Bluetooth speaker", "Smart watch", "Phone charger", "Charging cable", "Memory card", "Phone stand", "Portable game controller", "Wireless headphones"],
-      [Headphones, BatteryCharging, Speaker, Watch, PlugZap, Cable, Usb, Smartphone, Gamepad2, Bluetooth],
-      "TECH",
-      3,
-    ),
-  },
-  {
-    id: "affordable-gadgets-catalog",
-    name: "Affordable gadgets",
-    intro: "Accessible tech-accessory sample ideas.",
-    products: sampleItems(
-      ["Wired earphones", "USB charging cable", "Wall charger", "Phone case", "Screen protector", "Phone holder", "USB flash drive", "Mini speaker", "LED reading light", "Portable fan"],
-      [Headphones, Cable, Plug, Smartphone, ShieldCheck, Smartphone, Usb, Speaker, Lightbulb, Fan],
-      "EVERYDAY TECH",
-      4,
-    ),
+    intro: "Useful technology, accessories and grooming essentials to browse.",
+    products: [
+      ...sampleItems(
+        ["Wireless earbuds", "Power bank", "Bluetooth speaker", "Smart watch", "Phone charger", "Charging cable", "Memory card", "Phone stand", "Portable game controller", "Wireless headphones"],
+        [Headphones, BatteryCharging, Speaker, Watch, PlugZap, Cable, Usb, Smartphone, Gamepad2, Bluetooth],
+        "TECH",
+        3,
+      ),
+      ...sampleItems(
+        ["Hair clippers", "Precision trimmer", "Barber scissors", "Hair brush", "Barber comb", "Electric shaver", "Clipper blade set", "Barber cape", "Grooming kit", "Nose and ear trimmer"],
+        [Scissors, Zap, Scissors, Brush, Scissors, Zap, Scissors, Package, Sparkles, Zap],
+        "GROOMING",
+        4,
+      ),
+    ],
   },
   {
     id: "home-appliances-catalog",
     name: "Home appliances",
-    intro: "Household appliance examples for the home.",
-    products: sampleItems(
-      ["Electric kettle", "Blender", "Toaster", "Microwave oven", "Steam iron", "Washing machine", "Pedestal fan", "Vacuum cleaner", "Refrigerator", "Rice cooker"],
-      [Coffee, Wind, Package, Microwave, Wind, WashingMachine, Fan, Wind, Refrigerator, CookingPot],
-      "HOME",
-    ),
-  },
-  {
-    id: "televisions-catalog",
-    name: "Televisions",
-    intro: "Television styles shown as sample listings.",
-    products: sampleItems(
-      ["LED television", "Smart television", "Android TV", "Compact television", "Large-screen TV", "4K television", "Living-room TV", "Bedroom TV", "TV wall mount", "TV remote control"],
-      [Tv, MonitorPlay, Tv, Tv, MonitorPlay, Tv, Tv, Tv, MonitorPlay, Package],
-      "TV & VIEWING",
-      1,
-    ),
-  },
-  {
-    id: "freezers-catalog",
-    name: "Freezers",
-    intro: "Freezer types and cold-storage examples.",
-    products: sampleItems(
-      ["Chest freezer", "Upright freezer", "Compact freezer", "Deep freezer", "Display freezer", "Home freezer", "Shop freezer", "Freezer basket", "Freezer organiser", "Cooling appliance"],
-      [Snowflake, Refrigerator, Snowflake, Refrigerator, Snowflake, Refrigerator, Snowflake, Package, Package, Wind],
-      "COOLING",
-      2,
-    ),
+    intro: "Home appliances, televisions and freezers for everyday living.",
+    products: [
+      ...sampleItems(
+        ["Electric kettle", "Blender", "Toaster", "Microwave oven", "Steam iron", "Washing machine", "Pedestal fan", "Vacuum cleaner", "Refrigerator", "Rice cooker"],
+        [Coffee, Wind, Package, Microwave, Wind, WashingMachine, Fan, Wind, Refrigerator, CookingPot],
+        "HOME",
+      ),
+      ...sampleItems(
+        ["LED television", "Smart television", "Android TV", "Compact television", "Large-screen TV", "4K television", "Living-room TV", "Bedroom TV", "TV wall mount", "TV remote control"],
+        [Tv, MonitorPlay, Tv, Tv, MonitorPlay, Tv, Tv, Tv, MonitorPlay, Package],
+        "TV & VIEWING",
+        1,
+      ),
+      ...sampleItems(
+        ["Chest freezer", "Upright freezer", "Compact freezer", "Deep freezer", "Display freezer", "Home freezer", "Shop freezer", "Freezer basket", "Freezer organiser", "Cooling appliance"],
+        [Snowflake, Refrigerator, Snowflake, Refrigerator, Snowflake, Refrigerator, Snowflake, Package, Package, Wind],
+        "COOLING",
+        2,
+      ),
+    ],
   },
   {
     id: "solar-dc-ac-catalog",
@@ -169,17 +158,6 @@ const catalogs: ProductDepartment[] = [
       [Sun, Zap, BatteryCharging, Power, Lightbulb, Flashlight, Fan, PlugZap, Cable, BatteryCharging],
       "SOLAR POWER",
       3,
-    ),
-  },
-  {
-    id: "clippers-grooming-catalog",
-    name: "Clippers & grooming",
-    intro: "Barbering and personal-grooming sample essentials.",
-    products: sampleItems(
-      ["Hair clippers", "Precision trimmer", "Barber scissors", "Hair brush", "Barber comb", "Electric shaver", "Clipper blade set", "Barber cape", "Grooming kit", "Nose and ear trimmer"],
-      [Scissors, Zap, Scissors, Brush, Scissors, Zap, Scissors, Package, Sparkles, Zap],
-      "GROOMING",
-      4,
     ),
   },
   {
@@ -220,7 +198,7 @@ export default function ProductCatalog() {
         <div>
           <p className="eyebrow eyebrow-dark">A first look at the shelves</p>
           <h2 id="sample-products-title">A few good <em>everyday finds.</em></h2>
-          <p className="section-intro">All ten departments now have ten sample items each. Product photos and final details can be added when the store supplies them.</p>
+          <p className="section-intro">Six departments bring together groceries, beauty, technology, home appliances, solar power and stationery. Product photos and final details can be added when the store supplies them.</p>
         </div>
         <aside className="catalogue-disclaimer" aria-label="Sample products notice">
           These names and illustrations are placeholders only. Final products, photos, prices and availability will be confirmed by the store.
@@ -232,7 +210,7 @@ export default function ProductCatalog() {
           <section className="product-department" id={department.id} key={department.id} aria-labelledby={`${department.id}-title`}>
             <div className="product-department-heading">
               <div>
-                <p className="product-count">10 sample items</p>
+                <p className="product-count">{department.products.length} sample items</p>
                 <h3 id={`${department.id}-title`}>{department.name}</h3>
                 <p>{department.intro}</p>
               </div>
