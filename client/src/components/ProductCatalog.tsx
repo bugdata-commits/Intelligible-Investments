@@ -202,6 +202,7 @@ export default function ProductCatalog() {
     catch { return []; }
   });
   const [cartOpen, setCartOpen] = useState(false);
+  const [checkoutChoiceOpen, setCheckoutChoiceOpen] = useState(false);
 
   useEffect(() => {
     const addItem = (event: Event) => {
@@ -226,6 +227,9 @@ export default function ProductCatalog() {
   const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
   const message = ["Hello Intelligible Investments! I'd like to check availability for:", ...cart.map((item) => `• ${item.name} (${item.department}) × ${item.quantity}`), "Please confirm availability and current prices. Thank you!"].join("\n");
   const checkoutUrl = `https://wa.me/263714833472?text=${encodeURIComponent(message)}`;
+  const browserCheckoutUrl = `https://api.whatsapp.com/send?phone=263714833472&text=${encodeURIComponent(message)}`;
+  const isAndroid = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
+  const androidAppLink = (packageName: string) => `intent://send?phone=263714833472&text=${encodeURIComponent(message)}#Intent;scheme=whatsapp;package=${packageName};S.browser_fallback_url=${encodeURIComponent(browserCheckoutUrl)};end`;
 
   return (
     <section className="catalogue-section section-wrap" id="sample-products" aria-labelledby="sample-products-title">
@@ -245,8 +249,14 @@ export default function ProductCatalog() {
           <div className="cart-heading"><strong>Your enquiry cart</strong><button type="button" aria-label="Close cart" onClick={() => setCartOpen(false)}><X size={18} /></button></div>
           <p className="cart-note">Sample items only — the store will confirm availability and prices on WhatsApp.</p>
           <ul>{cart.map((item) => <li key={`${item.department}-${item.name}`}><span><strong>{item.name}</strong><small>{item.department}</small></span><div className="quantity-control"><button type="button" aria-label={`Remove one ${item.name}`} onClick={() => updateQuantity(item.name, item.department, -1)}>−</button><span>{item.quantity}</span><button type="button" aria-label={`Add one ${item.name}`} onClick={() => updateQuantity(item.name, item.department, 1)}>+</button></div></li>)}</ul>
-          <a className="cart-checkout" href={checkoutUrl} target="_blank" rel="noreferrer">Check out <ArrowRight size={16} /></a>
-          <button className="cart-continue" type="button" onClick={() => setCartOpen(false)}>Continue shopping</button>
+          {isAndroid ? <button className="cart-checkout" type="button" onClick={() => setCheckoutChoiceOpen((open) => !open)}>Check out <ArrowRight size={16} /></button> : <a className="cart-checkout" href={checkoutUrl}>Check out <ArrowRight size={16} /></a>}
+          {checkoutChoiceOpen && isAndroid && <div className="checkout-app-choices" role="group" aria-label="Choose WhatsApp app">
+            <p>Choose which WhatsApp app to use:</p>
+            <a href={androidAppLink("com.whatsapp")}>Open WhatsApp Messenger</a>
+            <a href={androidAppLink("com.whatsapp.w4b")}>Open WhatsApp Business</a>
+            <a href={browserCheckoutUrl}>Continue in browser</a>
+          </div>}
+          <button className="cart-continue" type="button" onClick={() => { setCartOpen(false); setCheckoutChoiceOpen(false); }}>Continue shopping</button>
           <button className="cart-clear" type="button" onClick={() => setCart([])}>Clear cart</button>
         </div>}
         <button className="cart-toggle" type="button" aria-expanded={cartOpen} onClick={() => setCartOpen((open) => !open)}><ShoppingBasket size={18} /> Cart <span>{itemCount}</span></button>
