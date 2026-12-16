@@ -12,6 +12,7 @@ import {
   Package,
   Search,
   ShoppingBasket,
+  Star,
   Sparkles,
   Tv,
   X,
@@ -95,6 +96,12 @@ export default function Home() {
             </nav>
             <div className="hero-art-caption"><span>INTELLIGIBLE</span><span>INVESTMENTS</span></div>
           </div>
+        </section>
+
+        <section className="review-invite" aria-labelledby="review-title">
+          <div className="review-stars" aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <Star key={index} size={17} fill="currentColor" />)}</div>
+          <div className="review-copy"><p className="eyebrow eyebrow-dark">Your voice matters</p><h2 id="review-title">Have you shopped with us?</h2><p>Share an honest review on Google Maps to help neighbours discover our store.</p></div>
+          <a className="button button-dark" href="https://www.google.com/maps/search/?api=1&query=Intelligible%20Investments%20Bulawayo%20Zimbabwe" target="_blank" rel="noreferrer">Find us on Google Maps <ArrowRight size={16} aria-hidden="true" /></a>
         </section>
 
         <section className="quick-shop" aria-label="Shop popular departments">

@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import {
   Apple,
+  ArrowRight,
   Backpack,
   BatteryCharging,
   Bean,
@@ -41,6 +43,7 @@ import {
   ShieldCheck,
   Smartphone,
   Snowflake,
+  ShoppingBasket,
   Speaker,
   Sparkles,
   SprayCan,
@@ -52,6 +55,7 @@ import {
   Wheat,
   Wind,
   Zap,
+  X,
   type LucideIcon,
 } from "lucide-react";
 
@@ -186,12 +190,43 @@ function ProductCard({ product, department }: { product: SampleProduct; departme
         <p className="product-kind">{department} / sample item</p>
         <h4>{product.name}</h4>
         <p className="product-detail">{product.detail}</p>
+        <button className="add-to-cart" type="button" onClick={() => window.dispatchEvent(new CustomEvent("store:add-to-cart", { detail: { name: product.name, department } }))}>Add to cart <ShoppingBasket size={14} aria-hidden="true" /></button>
       </div>
     </article>
   );
 }
 
 export default function ProductCatalog() {
+  const [cart, setCart] = useState<{ name: string; department: string; quantity: number }[]>(() => {
+    try { return typeof window === "undefined" ? [] : JSON.parse(window.localStorage.getItem("intelligible-investments-cart") ?? "[]"); }
+    catch { return []; }
+  });
+  const [cartOpen, setCartOpen] = useState(false);
+
+  useEffect(() => {
+    const addItem = (event: Event) => {
+      const { name, department } = (event as CustomEvent<{ name: string; department: string }>).detail;
+      setCart((items) => {
+        const existing = items.find((item) => item.name === name && item.department === department);
+        return existing ? items.map((item) => item === existing ? { ...item, quantity: item.quantity + 1 } : item) : [...items, { name, department, quantity: 1 }];
+      });
+      setCartOpen(true);
+    };
+    window.addEventListener("store:add-to-cart", addItem);
+    return () => window.removeEventListener("store:add-to-cart", addItem);
+  }, []);
+
+  useEffect(() => {
+    try { window.localStorage.setItem("intelligible-investments-cart", JSON.stringify(cart)); } catch { /* Cart remains available for this visit. */ }
+  }, [cart]);
+
+  const updateQuantity = (name: string, department: string, delta: number) => {
+    setCart((items) => items.map((item) => item.name === name && item.department === department ? { ...item, quantity: item.quantity + delta } : item).filter((item) => item.quantity > 0));
+  };
+  const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
+  const message = ["Hello Intelligible Investments! I'd like to check availability for:", ...cart.map((item) => `• ${item.name} (${item.department}) × ${item.quantity}`), "Please confirm availability and current prices. Thank you!"].join("\n");
+  const checkoutUrl = `https://wa.me/263714833472?text=${encodeURIComponent(message)}`;
+
   return (
     <section className="catalogue-section section-wrap" id="sample-products" aria-labelledby="sample-products-title">
       <div className="catalogue-intro">
@@ -204,6 +239,17 @@ export default function ProductCatalog() {
           These names and illustrations are placeholders only. Final products, photos, prices and availability will be confirmed by the store.
         </aside>
       </div>
+
+      {cart.length > 0 && <aside className={`cart-widget${cartOpen ? " cart-widget-open" : ""}`} aria-label="Shopping cart">
+        {cartOpen && <div className="cart-details">
+          <div className="cart-heading"><strong>Your enquiry cart</strong><button type="button" aria-label="Close cart" onClick={() => setCartOpen(false)}><X size={18} /></button></div>
+          <p className="cart-note">Sample items only — the store will confirm availability and prices on WhatsApp.</p>
+          <ul>{cart.map((item) => <li key={`${item.department}-${item.name}`}><span><strong>{item.name}</strong><small>{item.department}</small></span><div className="quantity-control"><button type="button" aria-label={`Remove one ${item.name}`} onClick={() => updateQuantity(item.name, item.department, -1)}>−</button><span>{item.quantity}</span><button type="button" aria-label={`Add one ${item.name}`} onClick={() => updateQuantity(item.name, item.department, 1)}>+</button></div></li>)}</ul>
+          <a className="cart-checkout" href={checkoutUrl} target="_blank" rel="noreferrer">Check availability on WhatsApp <ArrowRight size={16} /></a>
+          <button className="cart-clear" type="button" onClick={() => setCart([])}>Clear cart</button>
+        </div>}
+        <button className="cart-toggle" type="button" aria-expanded={cartOpen} onClick={() => setCartOpen((open) => !open)}><ShoppingBasket size={18} /> Cart <span>{itemCount}</span></button>
+      </aside>}
 
       <div className="catalogue-groups">
         {catalogs.map((department) => (
