@@ -54,7 +54,12 @@ export default function Home() {
   return (
     <div className="storefront">
       <a className="skip-link" href="#main">Skip to content</a>
-      <div className="announcement"><span className="announcement-mark" aria-hidden="true" /> A little bit of everything, all in one place <span className="announcement-location">Bulawayo, Zimbabwe</span></div>
+      <div className="announcement">
+        <span className="announcement-mark" aria-hidden="true" />
+        <span className="announcement-copy" aria-hidden="true"><span className="announcement-track"><span>A little bit of everything, all in one place</span><span>A little bit of everything, all in one place</span></span></span>
+        <span className="sr-only">A little bit of everything, all in one place</span>
+        <span className="announcement-location"><span>Bulawayo, Zimbabwe</span></span>
+      </div>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Intelligible Investments home" onClick={closeMenu}>
           <img src={`${import.meta.env.BASE_URL}brand/intelligible-investments-logo.png`} alt="Intelligible Investments" width="112" height="76" />
