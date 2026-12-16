@@ -96,17 +96,6 @@ const catalogs: ProductDepartment[] = [
     ),
   },
   {
-    id: "affordable-cosmetics-catalog",
-    name: "Affordable cosmetics",
-    intro: "Everyday beauty and personal-care sample picks.",
-    products: sampleItems(
-      ["Body lotion", "Petroleum jelly", "Lip balm", "Bar soap", "Shampoo", "Conditioner", "Deodorant", "Face cleanser", "Lip gloss", "Nail polish"],
-      [Droplet, Flower2, Heart, Sparkles, SprayCan, Droplets, Flower2, Droplet, Palette, Sparkles],
-      "DAILY CARE",
-      1,
-    ),
-  },
-  {
     id: "premium-cosmetics-catalog",
     name: "Premium cosmetics",
     intro: "A separate sample range for elevated beauty routines.",
@@ -231,7 +220,7 @@ export default function ProductCatalog() {
         <div>
           <p className="eyebrow eyebrow-dark">A first look at the shelves</p>
           <h2 id="sample-products-title">A few good <em>everyday finds.</em></h2>
-          <p className="section-intro">All eleven departments now have ten sample items each. Product photos and final details can be added when the store supplies them.</p>
+          <p className="section-intro">All ten departments now have ten sample items each. Product photos and final details can be added when the store supplies them.</p>
         </div>
         <aside className="catalogue-disclaimer" aria-label="Sample products notice">
           These names and illustrations are placeholders only. Final products, photos, prices and availability will be confirmed by the store.

@@ -8,7 +8,6 @@ import {
   ChevronDown,
   CircleHelp,
   Fan,
-  Flower2,
   Menu,
   Package,
   Search,
@@ -32,7 +31,6 @@ type Department = {
 
 const departments: Department[] = [
   { name: "Groceries", detail: "Everyday pantry and household essentials", icon: ShoppingBasket, key: "groceries essentials pantry", catalogId: "groceries-catalog" },
-  { name: "Affordable cosmetics", detail: "Everyday beauty and cosmetics", icon: Flower2, key: "affordable cosmetics beauty", catalogId: "affordable-cosmetics-catalog" },
   { name: "Premium cosmetics", detail: "A separate range of premium beauty", icon: Sparkles, key: "premium cosmetics beauty", catalogId: "premium-cosmetics-catalog" },
   { name: "Gadgets", detail: "Gadgets and useful technology", icon: Cable, key: "gadgets tech accessories", catalogId: "gadgets-catalog" },
   { name: "Affordable gadgets", detail: "Accessible tech and everyday devices", icon: Cable, key: "affordable gadgets budget devices", catalogId: "affordable-gadgets-catalog" },
@@ -44,7 +42,7 @@ const departments: Department[] = [
   { name: "Stationery", detail: "Supplies for school, work and everyday use", icon: BookOpen, key: "stationery school office", catalogId: "stationery-catalog" },
 ];
 
-const quickLinks = ["Groceries", "Affordable cosmetics", "Premium cosmetics", "Gadgets", "Televisions", "Freezers", "Solar: DC & AC", "Stationery"];
+const quickLinks = ["Groceries", "Premium cosmetics", "Gadgets", "Televisions", "Freezers", "Solar: DC & AC", "Stationery"];
 
 export default function Home() {
   const [query, setQuery] = useState("");
