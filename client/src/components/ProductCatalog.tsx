@@ -245,7 +245,8 @@ export default function ProductCatalog() {
           <div className="cart-heading"><strong>Your enquiry cart</strong><button type="button" aria-label="Close cart" onClick={() => setCartOpen(false)}><X size={18} /></button></div>
           <p className="cart-note">Sample items only — the store will confirm availability and prices on WhatsApp.</p>
           <ul>{cart.map((item) => <li key={`${item.department}-${item.name}`}><span><strong>{item.name}</strong><small>{item.department}</small></span><div className="quantity-control"><button type="button" aria-label={`Remove one ${item.name}`} onClick={() => updateQuantity(item.name, item.department, -1)}>−</button><span>{item.quantity}</span><button type="button" aria-label={`Add one ${item.name}`} onClick={() => updateQuantity(item.name, item.department, 1)}>+</button></div></li>)}</ul>
-          <a className="cart-checkout" href={checkoutUrl} target="_blank" rel="noreferrer">Check availability on WhatsApp <ArrowRight size={16} /></a>
+          <a className="cart-checkout" href={checkoutUrl} target="_blank" rel="noreferrer">Check out <ArrowRight size={16} /></a>
+          <button className="cart-continue" type="button" onClick={() => setCartOpen(false)}>Continue shopping</button>
           <button className="cart-clear" type="button" onClick={() => setCart([])}>Clear cart</button>
         </div>}
         <button className="cart-toggle" type="button" aria-expanded={cartOpen} onClick={() => setCartOpen((open) => !open)}><ShoppingBasket size={18} /> Cart <span>{itemCount}</span></button>
