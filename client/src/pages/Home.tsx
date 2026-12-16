@@ -99,8 +99,7 @@ export default function Home() {
         </section>
 
         <section className="review-invite" aria-labelledby="review-title">
-          <div className="review-stars" aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <Star key={index} size={17} fill="currentColor" />)}</div>
-          <div className="review-copy"><p className="eyebrow eyebrow-dark">Your voice matters</p><h2 id="review-title">Have you shopped with us?</h2><p>Share an honest review on Google Maps to help neighbours discover our store.</p></div>
+          <div className="review-copy"><p className="eyebrow eyebrow-dark">Your voice matters</p><h2 id="review-title">Have you shopped with us?</h2><p>Share an honest review on Google Maps to help neighbours discover our store.</p><div className="review-stars" aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <Star key={index} size={28} fill="currentColor" />)}</div></div>
           <a className="button button-dark" href="https://www.google.com/maps/search/?api=1&query=Intelligible%20Investments%20Bulawayo%20Zimbabwe" target="_blank" rel="noreferrer">Find us on Google Maps <ArrowRight size={16} aria-hidden="true" /></a>
         </section>
 
