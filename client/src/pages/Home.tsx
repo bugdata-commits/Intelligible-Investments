@@ -108,8 +108,7 @@ export default function Home() {
       </div>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Intelligible Investments home" onClick={closeMenu}>
-          <img src={`${import.meta.env.BASE_URL}brand/intelligible-investments-logo.png`} alt="Intelligible Investments" width="112" height="76" />
-          <span className="brand-name">INTELLIGIBLE <small>INVESTMENTS</small></span>
+          <img src={`${import.meta.env.BASE_URL}brand/intelligible-investments-logo.webp`} alt="" aria-hidden="true" width="320" height="213" />
         </a>
         <button className="mobile-menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen((open) => !open)}>
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
