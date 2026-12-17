@@ -1,14 +1,18 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import {
   ArrowDown,
   ArrowRight,
   BatteryCharging,
   BookOpen,
   Cable,
+  ChevronLeft,
   ChevronDown,
+  ChevronRight,
   CircleHelp,
   Fan,
   Menu,
+  Maximize2,
   Package,
   Search,
   ShoppingBasket,
@@ -51,11 +55,14 @@ const storePhotos = [
   { file: "20261216164525_IMG_5078.webp", alt: "Team member presenting an inverter beside solar batteries", caption: "Friendly product guidance", kind: "store-photo--portrait" },
   { file: "20261216164904_IMG_5094.webp", alt: "Smiling team member behind the shop counter presenting a product", caption: "Here to help you choose", kind: "" },
 ];
+const storePhotoUrl = (file: string, width: number) => `${import.meta.env.BASE_URL}images/store/${file.replace(/\.webp$/, `-${width}.webp`)}`;
 const orbitPositions = [[50, 7], [80, 25], [80, 75], [50, 93], [20, 75], [20, 25]] as const;
 
 export default function Home() {
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const lightboxTriggerRef = useRef<HTMLButtonElement | null>(null);
   const filteredDepartments = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     if (!normalized) return departments;
@@ -63,6 +70,32 @@ export default function Home() {
   }, [query]);
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (lightboxIndex === null) {
+      lightboxTriggerRef.current?.focus();
+      return;
+    }
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLightboxIndex(null);
+      if (event.key === "ArrowLeft") { event.preventDefault(); setLightboxIndex((index) => index === null ? null : (index + storePhotos.length - 1) % storePhotos.length); }
+      if (event.key === "ArrowRight") { event.preventDefault(); setLightboxIndex((index) => index === null ? null : (index + 1) % storePhotos.length); }
+      if (event.key === "Tab") {
+        const controls = Array.from(document.querySelectorAll<HTMLButtonElement>(".gallery-lightbox-panel button:not(:disabled)"));
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [lightboxIndex]);
 
   return (
     <div className="storefront">
@@ -153,13 +186,31 @@ export default function Home() {
             <span className="store-gallery-mark" aria-hidden="true">II <small>INTELLIGIBLE<br />INVESTMENTS</small></span>
           </div>
           <div className="store-gallery-grid">
-            {storePhotos.map((photo, index) => <figure className={`store-photo ${photo.kind}`} key={photo.file}>
-              <img src={`${import.meta.env.BASE_URL}images/store/${photo.file}`} alt={photo.alt} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
-              <figcaption><span>{photo.caption}</span><span className="store-photo-number">0{index + 1}</span></figcaption>
+            {storePhotos.map((photo, index) => <figure className={`store-photo ${photo.kind}`} key={photo.file} style={{ "--photo-index": index } as CSSProperties}>
+              <button className="store-photo-trigger" type="button" aria-label={`View larger: ${photo.caption}`} aria-haspopup="dialog" onClick={(event) => { lightboxTriggerRef.current = event.currentTarget; setLightboxIndex(index); }}>
+                <img src={storePhotoUrl(photo.file, 480)} srcSet={`${storePhotoUrl(photo.file, 480)} 480w, ${storePhotoUrl(photo.file, 960)} 960w, ${storePhotoUrl(photo.file, 1600)} 1600w`} sizes="(max-width: 680px) 48vw, (max-width: 1224px) 31vw, 380px" alt={photo.alt} loading="lazy" decoding="async" />
+                <span className="gallery-zoom-hint"><Maximize2 size={15} aria-hidden="true" /> View photo</span>
+              </button>
+              <figcaption><span>{photo.caption}</span><span className="store-photo-number">{String(index + 1).padStart(2, "0")}</span></figcaption>
             </figure>)}
           </div>
           <p className="store-gallery-note">A few scenes from our shop. Product selection and availability may change.</p>
         </section>
+
+        {lightboxIndex !== null && (() => {
+          const photo = storePhotos[lightboxIndex];
+          const stepPhoto = (step: number) => setLightboxIndex((index) => index === null ? null : (index + step + storePhotos.length) % storePhotos.length);
+          return <div className="gallery-lightbox">
+            <button className="gallery-lightbox-backdrop" type="button" aria-label="Close photo viewer" onClick={() => setLightboxIndex(null)} />
+            <section className="gallery-lightbox-panel" role="dialog" aria-modal="true" aria-label={`Shop photo ${lightboxIndex + 1} of ${storePhotos.length}`} onClick={(event) => event.stopPropagation()}>
+              <button className="gallery-lightbox-close" type="button" aria-label="Close photo viewer" autoFocus onClick={() => setLightboxIndex(null)}><X size={22} /></button>
+              <button className="gallery-lightbox-arrow gallery-lightbox-prev" type="button" aria-label="Previous photo" onClick={() => stepPhoto(-1)}><ChevronLeft size={28} /></button>
+              <figure className="gallery-lightbox-figure"><img src={storePhotoUrl(photo.file, 1600)} alt={photo.alt} /><figcaption>{photo.caption}</figcaption></figure>
+              <button className="gallery-lightbox-arrow gallery-lightbox-next" type="button" aria-label="Next photo" onClick={() => stepPhoto(1)}><ChevronRight size={28} /></button>
+              <p className="gallery-lightbox-count">{String(lightboxIndex + 1).padStart(2, "0")} / {String(storePhotos.length).padStart(2, "0")}</p>
+            </section>
+          </div>;
+        })()}
 
         <ProductCatalog />
 
