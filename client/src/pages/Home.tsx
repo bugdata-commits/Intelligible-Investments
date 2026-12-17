@@ -127,7 +127,7 @@ export default function Home() {
             <h1 id="hero-title">Good things<br />for <em>every day.</em></h1>
             <p className="hero-lede">From the kitchen cupboard to the living room, from everyday beauty to brighter power — find more of what you need under one roof.</p>
             <div className="hero-actions">
-              <a className="button button-gold" href="#departments">Browse departments <ArrowRight size={17} aria-hidden="true" /></a>
+              <a className="button button-brand" href="#departments">Browse departments <ArrowRight size={17} aria-hidden="true" /></a>
               <a className="text-link" href="#about">A little about us <ArrowDown size={15} aria-hidden="true" /></a>
             </div>
             <div className="hero-note"><span className="note-icon"><ShoppingBasket size={17} /></span><span>Shopping for home, school and everything in between.</span></div>
@@ -142,6 +142,9 @@ export default function Home() {
               fetchPriority="high"
               decoding="async"
             />
+            <div className="hero-emblem" aria-hidden="true">
+              <img className="hero-brand-symbol" src={`${import.meta.env.BASE_URL}brand/intelligible-investments-symbol.webp`} alt="" width="640" height="377" />
+            </div>
           </div>
         </section>
 
