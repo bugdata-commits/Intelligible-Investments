@@ -122,7 +122,7 @@ export default function Home() {
       </header>
 
       <main id="main">
-        <section className="hero" id="top" aria-labelledby="hero-title">
+        <section className="hero" id="top" aria-labelledby="hero-title" style={{ "--hero-image": `url("${import.meta.env.BASE_URL}images/hero/intelligible-investments-storefront.webp")` } as CSSProperties}>
           <div className="hero-copy">
             <p className="eyebrow"><span /> Your neighbourhood, your everything shop</p>
             <h1 id="hero-title">Good things<br />for <em>every day.</em></h1>
