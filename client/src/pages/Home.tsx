@@ -41,8 +41,13 @@ const quickLinks = departments.map((department) => department.name);
 const storePhotos = [
   { file: "20261216164246_IMG_5067.webp", alt: "Intelligible Investments storefront and entrance in Bulawayo", caption: "Welcome to our store", kind: "store-photo--wide" },
   { file: "20261216164105_IMG_5059.webp", alt: "Wide view of stocked shelves inside the shop", caption: "A little bit of everything", kind: "" },
+  { file: "20261216164038_IMG_5057.webp", alt: "Steam iron in front of shelves stocked with home and personal-care goods", caption: "Useful things for home", kind: "store-photo--portrait" },
+  { file: "20261216164050_IMG_5058.webp", alt: "Bags and homewares displayed on shelves inside the shop", caption: "Homewares and more", kind: "" },
+  { file: "20261216164142_IMG_5062.webp", alt: "Row of cooking stoves and appliances inside the store", caption: "Appliances for everyday living", kind: "" },
   { file: "20261216164224_IMG_5066.webp", alt: "Groceries and pantry essentials displayed in the shop", caption: "Everyday essentials", kind: "" },
   { file: "20261216164204_IMG_5064.webp", alt: "Solar batteries, inverters and power products on display", caption: "Power for your home", kind: "" },
+  { file: "20261216164326_IMG_5071.webp", alt: "Wall display of chargers, cables, locks and electronics accessories", caption: "Gadgets and useful accessories", kind: "" },
+  { file: "20261216164537_IMG_5079.webp", alt: "Grocery shelves stocked with cereals, rice, pantry goods and drinks", caption: "Pantry favourites", kind: "" },
   { file: "20261216164525_IMG_5078.webp", alt: "Team member presenting an inverter beside solar batteries", caption: "Friendly product guidance", kind: "store-photo--portrait" },
   { file: "20261216164904_IMG_5094.webp", alt: "Smiling team member behind the shop counter presenting a product", caption: "Here to help you choose", kind: "" },
 ];
