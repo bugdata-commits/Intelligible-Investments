@@ -56,6 +56,7 @@ const storePhotos = [
   { file: "20261216164904_IMG_5094.webp", alt: "Smiling team member behind the shop counter presenting a product", caption: "Here to help you choose", kind: "" },
 ];
 const storePhotoUrl = (file: string, width: number) => `${import.meta.env.BASE_URL}images/store/${file.replace(/\.webp$/, `-${width}.webp`)}`;
+const orbitPositions = [[50, 7], [80, 25], [80, 75], [50, 93], [20, 75], [20, 25]] as const;
 
 export default function Home() {
   const [query, setQuery] = useState("");
@@ -121,7 +122,7 @@ export default function Home() {
       </header>
 
       <main id="main">
-        <section className="hero" id="top" aria-labelledby="hero-title">
+        <section className="hero" id="top" aria-labelledby="hero-title" style={{ "--hero-image": `url("${import.meta.env.BASE_URL}images/hero/intelligible-investments-storefront.webp")` } as CSSProperties}>
           <div className="hero-copy">
             <p className="eyebrow"><span /> Your neighbourhood, your everything shop</p>
             <h1 id="hero-title">Good things<br />for <em>every day.</em></h1>
@@ -132,19 +133,18 @@ export default function Home() {
             </div>
             <div className="hero-note"><span className="note-icon"><ShoppingBasket size={17} /></span><span>Shopping for home, school and everything in between.</span></div>
           </div>
-          <div className="hero-art">
-            <img
-              className="hero-storefront-image"
-              src={`${import.meta.env.BASE_URL}images/hero/intelligible-investments-storefront.webp`}
-              alt="The Intelligible Investments storefront and the shop interior in Bulawayo"
-              width="1600"
-              height="900"
-              fetchPriority="high"
-              decoding="async"
-            />
-            <div className="hero-emblem" aria-hidden="true">
-              <img className="hero-brand-symbol" src={`${import.meta.env.BASE_URL}brand/intelligible-investments-symbol.webp`} alt="" width="640" height="377" />
-            </div>
+          <div className="hero-art" aria-label="Intelligible Investments, a multi-category store in Bulawayo">
+            <div className="hero-art-glow" />
+            <div className="gold-orbit orbit-one" />
+            <div className="gold-orbit orbit-two" />
+            <div className="hero-emblem" aria-hidden="true"><img className="hero-brand-symbol" src={`${import.meta.env.BASE_URL}brand/intelligible-investments-symbol.webp`} alt="" width="640" height="377" /></div>
+            <nav className="department-orbit" aria-label="Explore our six departments">
+              {departments.map((department, index) => {
+                const [left, top] = orbitPositions[index];
+                return <a className="orbit-department" key={department.name} href={`#${department.catalogId}`} style={{ left: `${left}%`, top: `${top}%` }}><span>{department.name}</span></a>;
+              })}
+            </nav>
+            <div className="hero-art-caption"><span>INTELLIGIBLE</span><span>INVESTMENTS</span></div>
           </div>
         </section>
 
