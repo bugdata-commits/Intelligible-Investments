@@ -38,6 +38,14 @@ const departments: Department[] = [
 ];
 
 const quickLinks = departments.map((department) => department.name);
+const storePhotos = [
+  { file: "20261216164246_IMG_5067.webp", alt: "Intelligible Investments storefront and entrance in Bulawayo", caption: "Welcome to our store", kind: "store-photo--wide" },
+  { file: "20261216164105_IMG_5059.webp", alt: "Wide view of stocked shelves inside the shop", caption: "A little bit of everything", kind: "" },
+  { file: "20261216164224_IMG_5066.webp", alt: "Groceries and pantry essentials displayed in the shop", caption: "Everyday essentials", kind: "" },
+  { file: "20261216164204_IMG_5064.webp", alt: "Solar batteries, inverters and power products on display", caption: "Power for your home", kind: "" },
+  { file: "20261216164525_IMG_5078.webp", alt: "Team member presenting an inverter beside solar batteries", caption: "Friendly product guidance", kind: "store-photo--portrait" },
+  { file: "20261216164904_IMG_5094.webp", alt: "Smiling team member behind the shop counter presenting a product", caption: "Here to help you choose", kind: "" },
+];
 const orbitPositions = [[50, 7], [80, 25], [80, 75], [50, 93], [20, 75], [20, 25]] as const;
 
 export default function Home() {
@@ -70,7 +78,7 @@ export default function Home() {
         </button>
         <nav id="primary-navigation" className={`primary-navigation${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
           <a href="#departments" onClick={closeMenu}>Shop departments <ChevronDown size={14} aria-hidden="true" /></a>
-          <a href="#about" onClick={closeMenu}>Our store</a>
+          <a href="#store-gallery" onClick={closeMenu}>Our store</a>
           <a href="#visit" onClick={closeMenu}>Visit & contact</a>
           <a className="header-cta" href="#departments" onClick={closeMenu}>Explore the store <ArrowRight size={15} aria-hidden="true" /></a>
         </nav>
@@ -132,6 +140,20 @@ export default function Home() {
             {filteredDepartments.length === 0 && <div className="empty-search"><CircleHelp size={22} /><p>No departments match “{query}”. Try beauty, solar or groceries.</p><button type="button" onClick={() => setQuery("")}>Clear search</button></div>}
           </div>
           <p className="catalogue-note"><Package size={16} aria-hidden="true" /> The sample listings below are illustrative. Real products, photos, prices and availability are still to be confirmed.</p>
+        </section>
+
+        <section className="store-gallery section-wrap" id="store-gallery" aria-labelledby="store-gallery-title">
+          <div className="store-gallery-heading">
+            <div><p className="eyebrow eyebrow-dark">Come on in</p><h2 id="store-gallery-title">A look inside <em>our shop.</em></h2><p className="section-intro">Get to know our Bulawayo store, the range under one roof and the people ready to help.</p></div>
+            <span className="store-gallery-mark" aria-hidden="true">II <small>INTELLIGIBLE<br />INVESTMENTS</small></span>
+          </div>
+          <div className="store-gallery-grid">
+            {storePhotos.map((photo, index) => <figure className={`store-photo ${photo.kind}`} key={photo.file}>
+              <img src={`${import.meta.env.BASE_URL}images/store/${photo.file}`} alt={photo.alt} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
+              <figcaption><span>{photo.caption}</span><span className="store-photo-number">0{index + 1}</span></figcaption>
+            </figure>)}
+          </div>
+          <p className="store-gallery-note">A few scenes from our shop. Product selection and availability may change.</p>
         </section>
 
         <ProductCatalog />
