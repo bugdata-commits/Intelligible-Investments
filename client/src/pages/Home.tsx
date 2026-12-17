@@ -39,7 +39,7 @@ const departments: Department[] = [
 
 const quickLinks = departments.map((department) => department.name);
 const storePhotos = [
-  { file: "20261216164246_IMG_5067.webp", alt: "Intelligible Investments storefront and entrance in Bulawayo", caption: "Welcome to our store", kind: "store-photo--wide" },
+  { file: "20261216164246_IMG_5067.webp", alt: "Intelligible Investments storefront and entrance in Bulawayo", caption: "Welcome to our store", kind: "" },
   { file: "20261216164105_IMG_5059.webp", alt: "Wide view of stocked shelves inside the shop", caption: "A little bit of everything", kind: "" },
   { file: "20261216164038_IMG_5057.webp", alt: "Steam iron in front of shelves stocked with home and personal-care goods", caption: "Useful things for home", kind: "store-photo--portrait" },
   { file: "20261216164050_IMG_5058.webp", alt: "Bags and homewares displayed on shelves inside the shop", caption: "Homewares and more", kind: "" },
