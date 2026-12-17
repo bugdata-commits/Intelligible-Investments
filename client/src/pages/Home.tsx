@@ -181,11 +181,11 @@ export default function Home() {
 
         <section className="store-gallery section-wrap" id="store-gallery" aria-labelledby="store-gallery-title">
           <div className="store-gallery-heading">
-            <div><p className="eyebrow eyebrow-dark">Come on in</p><h2 id="store-gallery-title">A look inside <em>our shop.</em></h2><p className="section-intro">Get to know our Bulawayo store, the range under one roof and the people ready to help.</p></div>
+            <div className="store-gallery-title-block"><p className="eyebrow eyebrow-dark">Come on in <span className="gallery-live-dot" aria-hidden="true" /></p><h2 id="store-gallery-title">A look inside <em>our shop.</em></h2><p className="section-intro">Real moments from our Bulawayo store — explore the shelves, discover the range and meet the people ready to help.</p><div className="gallery-meta"><span>11 STORE PHOTOS</span><i aria-hidden="true" /><span>BULAWAYO, ZIMBABWE</span></div></div>
             <span className="store-gallery-mark" aria-hidden="true">II <small>INTELLIGIBLE<br />INVESTMENTS</small></span>
           </div>
           <div className="store-gallery-grid">
-            {storePhotos.map((photo, index) => <figure className={`store-photo ${photo.kind}`} key={photo.file} style={{ "--photo-index": index } as CSSProperties}>
+            {storePhotos.map((photo, index) => <figure className={`store-photo store-photo--${index + 1} ${photo.kind}`} key={photo.file} style={{ "--photo-index": index } as CSSProperties}>
               <button className="store-photo-trigger" type="button" aria-label={`View larger: ${photo.caption}`} aria-haspopup="dialog" onClick={(event) => { lightboxTriggerRef.current = event.currentTarget; setLightboxIndex(index); }}>
                 <img src={storePhotoUrl(photo.file, 480)} srcSet={`${storePhotoUrl(photo.file, 480)} 480w, ${storePhotoUrl(photo.file, 960)} 960w, ${storePhotoUrl(photo.file, 1600)} 1600w`} sizes="(max-width: 680px) 48vw, (max-width: 1224px) 31vw, 380px" alt={photo.alt} loading="lazy" decoding="async" />
                 <span className="gallery-zoom-hint"><Maximize2 size={15} aria-hidden="true" /> View photo</span>
